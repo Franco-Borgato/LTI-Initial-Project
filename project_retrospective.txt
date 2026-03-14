@@ -1,0 +1,40 @@
+Retrospectiva del Proyecto — LTI Initial Project
+1. Tecnologías utilizadas
+
+Frontend: Vue 3, Vite y Axios.
+
+Backend:
+
+Django + Django REST Framework para la API principal.
+
+FastAPI + Uvicorn como microservicio adicional.
+
+Base de datos: PostgreSQL en Docker.
+
+Infraestructura: Docker y Docker Compose.
+
+Testing:
+
+Backend: pytest, FastAPI TestClient, Django TestCase, unittest.mock.
+
+Frontend: Vitest, Vue Test Utils, jsdom.
+
+2. Principales problemas
+
+Comandos no reconocidos en PowerShell (uvicorn, pytest).
+
+Coordinación entre dos backends (Django y FastAPI) con una misma base de datos.
+
+Testing del componente Vue que hacía llamadas HTTP al montarse.
+
+Mock de la conexión a base de datos en Django para testear el endpoint /health.
+
+3. Soluciones
+
+Ejecutar herramientas con python -m para evitar problemas de PATH.
+
+Centralizar la configuración en un archivo .env y usar proxy de Vite.
+
+Usar mocks de Axios para aislar tests del frontend.
+
+Usar unittest.mock.patch para simular fallos de conexión a la base de datos.

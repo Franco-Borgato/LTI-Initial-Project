@@ -1,0 +1,26 @@
+version: "3.9"
+
+# Standalone PostgreSQL container — use this if you don't want the root docker-compose.yml
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: lti_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-lti_db}
+      POSTGRES_USER: ${POSTGRES_USER:-lti_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lti_password}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-lti_user} -d ${POSTGRES_DB:-lti_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:
+    driver: local
